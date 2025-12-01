@@ -1,0 +1,169 @@
+import streamlit as st
+
+st.set_page_config(
+    page_title="Sunset Love",
+    page_icon="💕",
+    layout="centered",
+    initial_sidebar_state="collapsed"
+)
+
+st.markdown("""
+<style>
+    .stApp {
+        background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+    }
+    .story-container {
+        background: rgba(255, 255, 255, 0.95);
+        color: #1f2937;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideIn 0.8s ease-out;
+        min-height: 500px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .scene-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: fadeIn 0.6s ease-in;
+    }
+    .scene-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        color: #374151;
+        animation: fadeIn 0.8s ease-in;
+    }
+    .scene-image {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        margin-bottom: 2rem;
+        animation: fadeIn 1s ease-in;
+    }
+    .progress-bar {
+        background: linear-gradient(90deg, #ff6b9d 0%, #c06c84 100%);
+        height: 8px;
+        border-radius: 4px;
+        margin-bottom: 2rem;
+        animation: slideIn 0.6s ease-out;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+if 'scene' not in st.session_state:
+    st.session_state.scene = 0
+
+story_scenes = {
+    0: {
+        "title": "💕 Sunset Love",
+        "emoji": "🌅",
+        "text": "It was the first day of summer. Kai sat alone on the rooftop, watching the sunset paint the sky in shades of gold and orange. He didn't notice the footsteps until a familiar voice broke the silence.\n\n'Mind if I join?' Aiden asked, his eyes reflecting the warmth of the dying sun.\n\nKai's heart skipped. After months of stolen glances in hallways and careful distance, Aiden was here. Close. Real.",
+        "choices": [("Move closer to him 💫", 1), ("Try to act casual 😰", 2)]
+    },
+    1: {
+        "title": "The Moment",
+        "emoji": "✨",
+        "text": "Kai shuffled over, their shoulders nearly touching. The air between them felt electric, charged with unspoken words.\n\n'I've been looking for you,' Aiden admitted quietly. 'Every sunset, I came here hoping you'd be here too.'\n\nKai's breath caught. All this time, he thought he was alone in feeling this way. Aiden's hand slowly reached for his—hesitant, asking permission.",
+        "choices": [("Take his hand 💕", 3), ("Tell him how you feel 💬", 4)]
+    },
+    2: {
+        "title": "The Wait",
+        "emoji": "🌟",
+        "text": "Kai tried to breathe normally as Aiden sat beside him. They sat in silence, watching the sky transform into deeper shades of pink and purple.\n\n'You always come here,' Aiden said softly. 'I've noticed. I've wanted to talk to you for so long.'\n\nKai turned to look at him, seeing sincerity in those familiar eyes. Maybe this was the moment. Maybe they were both waiting for the same thing.",
+        "choices": [("Confess your feelings 💭", 4), ("Let him speak first 👂", 5)]
+    },
+    3: {
+        "title": "First Touch ❤️",
+        "emoji": "🤝",
+        "text": "Their fingers intertwined as the last rays of sun touched their joined hands. Kai had dreamed of this moment, but the reality was sweeter than any fantasy.\n\n'I like you,' Aiden whispered. 'I have for a long time. I just needed the courage to tell you.'\n\nKai squeezed his hand. 'I like you too. So much.'\n\nThe sun dipped below the horizon, painting everything in twilight. In that moment, nothing else mattered.",
+        "choices": [("Lean in closer 💋", 6), ("Just hold this moment 🌙", 7)]
+    },
+    4: {
+        "title": "The Confession",
+        "emoji": "💬",
+        "text": "'I came here every day hoping to see you,' Kai said, his voice trembling. 'Not just as classmates or friends. I... I've fallen for you.'\n\nAiden's expression softened. A smile spread across his face—the kind that made Kai's heart melt.\n\n'I was so scared you didn't feel the same,' Aiden admitted. He reached over and gently cupped Kai's face. 'But I do. God, I really do.'\n\nThe sunset seemed to pause, as if the whole world was honoring this perfect moment.",
+        "choices": [("Kiss him 💋", 6), ("Just look into his eyes 🌙", 7)]
+    },
+    5: {
+        "title": "His Truth 💕",
+        "emoji": "💭",
+        "text": "Aiden took a deep breath. 'I've been waiting for the right moment to tell you something. I like you, Kai. More than a friend. Every time I see you, my heart does this stupid thing where it forgets how to beat normally.'\n\nKai felt his own heart respond, mirroring Aiden's. This wasn't just a dream.\n\n'I like you too,' Kai admitted softly. 'I was too scared to say it first.'\n\nAiden smiled and reached for his hand.",
+        "choices": [("Hold his hand tightly 💕", 3), ("Kiss him 💋", 6)]
+    },
+    6: {
+        "title": "💋 First Kiss",
+        "emoji": "💕",
+        "text": "Their lips met as the last light faded from the sky. It was soft and tender, carrying all the feelings they'd kept hidden. Kai's eyes closed, losing himself in the moment.\n\nWhen they pulled apart, Aiden rested his forehead against Kai's. 'I've wanted to do that for so long,' he whispered.\n\n'Me too,' Kai breathed. 'Stay with me?'\n\n'Always,' Aiden promised.\n\nAs stars began to appear in the darkening sky, they sat together, hands entwined, knowing that this was just the beginning of their story.",
+        "choices": [("View the full story 📖", 99), ("Start over 🔄", 0)]
+    },
+    7: {
+        "title": "🌙 Under the Stars",
+        "emoji": "⭐",
+        "text": "They didn't need words. Just sitting together, hands intertwined as darkness fell and stars emerged, was enough. The city lights below flickered on like earthbound constellations.\n\n'Thank you for staying,' Kai whispered.\n\n'Thank you for letting me in,' Aiden replied.\n\nUnder the vast expanse of night sky, they had found their own universe—one made just for two. And in that moment, everything felt right. Everything felt like home.\n\nTheir love story was just beginning.",
+        "choices": [("View the full story 📖", 99), ("Start over 🔄", 0)]
+    },
+    99: {
+        "title": "💕 Your Love Story",
+        "emoji": "📖",
+        "text": "Two boys. One rooftop. A sunset that changed everything.\n\nKai spent his days wondering if Aiden felt the same way. Aiden spent his nights dreaming of the boy with gentle eyes. Then came that golden hour when everything aligned—when courage met longing, and both discovered they were never alone in their feelings.\n\nThey found each other under the summer sky, and in that moment, they found home. Not in a place, but in each other.",
+        "choices": [("Read another version 🔄", 0)]
+    }
+}
+
+col1, col2, col3 = st.columns([1, 2, 1])
+with col2:
+    st.markdown(f"""
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h1 style="font-size: 1.5rem; background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            💕 Sunset Love Story
+        </h1>
+        <p style="color: #c06c84; font-size: 0.9rem;">A 3-minute animated tale</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+progress = (st.session_state.scene / 7) * 100 if st.session_state.scene < 8 else 100
+st.markdown(f'<div class="progress-bar" style="width: {progress}%"></div>', unsafe_allow_html=True)
+
+if st.session_state.scene in story_scenes:
+    scene = story_scenes[st.session_state.scene]
+    
+    st.markdown(f"""
+    <div class="story-container">
+        <div class="scene-image">{scene.get('emoji', '💕')}</div>
+        <h2 class="scene-title">{scene['title']}</h2>
+        <p class="scene-text">{scene['text']}</p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    cols = st.columns(len(scene['choices']))
+    for idx, (choice_text, next_scene) in enumerate(scene['choices']):
+        with cols[idx]:
+            if st.button(choice_text, key=f"choice_{idx}", use_container_width=True):
+                st.session_state.scene = next_scene
+                st.rerun()
+
+st.markdown("---")
+st.markdown(
+    '<p style="text-align: center; color: #9ca3af; font-size: 0.9rem;">💕 A story about love, courage, and connection 💕</p>',
+    unsafe_allow_html=True
+)
